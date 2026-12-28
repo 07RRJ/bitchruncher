@@ -11,11 +11,11 @@ from tkinter import messagebox
 from math import log10
 from time import time, sleep
 
-from logic.upgrades.not_reseting import not_reseting
-from logic.upgrades.bits import Bits
-from logic.upgrades.quantum import Quantum
-from logic.upgrades.entangled import Entangled
-from logic.upgrades.super_state import SuperState
+from logic.stages.not_reseting import not_reseting
+from logic.stages.bits import Bits
+from logic.stages.quantum import Quantum
+from logic.stages.entangled import Entangled
+from logic.stages.super_state import SuperState
 
 click_combo = 0
 run_threads = True

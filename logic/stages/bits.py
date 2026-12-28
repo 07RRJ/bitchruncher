@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from math import log10
-from logic.upgrades.quantum import Quantum
+from logic.stages.quantum import Quantum
 
 @dataclass
 class Bits:         # base stats that build the whole game
