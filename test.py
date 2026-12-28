@@ -68,16 +68,16 @@ def number_converter(number):
     # sleep(0.1)
 
 bits = 1
-formula = 200
+formula = 1
 
-# formula_upgrades = 1
+# formula_upgrades = 5
 # for i in range(formula_upgrades):
 #     formula = ((2 * formula) ** 0.5) ** 0.5
 
-for i in range(1000):
-    if 1000 > log10(bits):
-        print("no qbits gained yet but ", end="")
+for i in range(15):
+    if 10 > log10(bits):
+        print("no bits gained yet but ", end="")
 
     print(f"from {number_converter(bits)} you would get {int(int(log10(bits))/formula)}")
 
-    bits *= 100
+    bits *= 10

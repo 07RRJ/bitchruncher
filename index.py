@@ -1,7 +1,7 @@
 # import functions, ui, background_functions
 # import os, sys, json, hashlib
 import tkinter as tk
-from desktop_shortcut import create_desktop_shortcut
+from utils.helpers.desktop_shortcut import create_desktop_shortcut
 import sys, os
 from utils.helpers.raw_to_human import number_converter
 from dataclasses import dataclass, asdict
@@ -11,242 +11,17 @@ from tkinter import messagebox
 from math import log10
 from time import time, sleep
 
+from logic.upgrades.not_reseting import not_reseting
+from logic.upgrades.bits import Bits
+from logic.upgrades.quantum import Quantum
+from logic.upgrades.entangled import Entangled
+from logic.upgrades.super_state import SuperState
+
 click_combo = 0
 run_threads = True
 
 if __name__ == "__main__":
     create_desktop_shortcut("BitChruncher.lnk")
-
-@dataclass
-class base:         # base stats that build the whole game
-    bits: int = 0
-    total_bits_click: int = 1
-    total_bits_second: int = 1
-
-    bits_click_add: int = 1
-    bits_click_multi: int = 1
-
-    bit_click_add_price: int = 10
-    bit_click_add_price1: int = 100
-    bit_click_multi_price: int = 5000
-    bit_click_multi_price1: int = 50000
-
-    bits_second_add: int = 0
-    bits_second_multi: int = 1
-
-    bit_second_add_price: int = 10
-    bit_second_add_price1: int = 100
-    bit_second_multi_price: int = 5000
-    bit_second_multi_price1: int = 50000
-
-# upgrades v
-
-    def increase_price(self, price: int, multiplier) -> int:
-        price_increase = max(1, int(log10(price) // 2)) * 2 * multiplier
-        return price * price_increase
-
-    def upgrade_bits_click_add(self):
-        self.bits_click_add += 1 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_click_add_price = self.increase_price(self.bit_click_add_price, 1)
-
-    def upgrade_bits_click_add1(self):
-        self.bits_click_add += 5 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_click_add_price1 = self.increase_price(self.bit_click_add_price1, 1)
-
-    def upgrade_bits_click_multi(self):
-        self.bits_click_multi *= 2 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_click_multi_price = self.increase_price(self.bit_click_multi_price, 2)
-
-    def upgrade_bits_click_multi1(self):
-        self.bits_click_multi *= 10 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_click_multi_price1 = self.increase_price(self.bit_click_multi_price1, 10)
-
-    def upgrade_bits_second_add(self):
-        self.bits_second_add += 1 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_second_add_price = self.increase_price(self.bit_second_add_price, 1)
-
-    def upgrade_bits_second_add1(self):
-        self.bits_second_add += 5 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_second_add_price1 = self.increase_price(self.bit_second_add_price1, 1)
-
-    def upgrade_bits_second_multi(self):
-        self.bits_second_multi *= 2 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_second_multi_price = self.increase_price(self.bit_second_multi_price, 2)
-
-    def upgrade_bits_second_multi1(self):
-        self.bits_second_multi *= 10 * (quantum.more_upgrades_per_bit_upgrade_add * quantum.more_upgrades_per_bit_upgrade_multi)
-        self.bit_second_multi_price1 = self.increase_price(self.bit_second_multi_price1, 10)
-
-# calculations and shii v
-
-
-@dataclass
-class quantum:
-    bits: int = 0
-    quantum: bool = False
-
-    quantum_formula: float = 2          # this is how many 0´s you should have when you can get your first qbit(=
-    improve_quantum_formula_price: int = 10
-
-    base_bit_click_add: int = 1
-    base_bit_click_add_price: int = 1
-
-    base_bit_click_multi: int = 1
-    base_bit_click_multi_price: int = 100
-
-    base_bit_second_add: int = 1
-    base_bit_second_add_price: int = 1
-
-    base_bit_second_multi: int = 1
-    base_bit_second_multi_price: int = 100
-
-    qbit_per_qbit_earned_add: int = 1
-    qbit_per_qbit_earned_add_price: int = 20
-
-    qbit_per_qbit_earned_multi: int = 1
-    qbit_per_qbit_earned_multi_price: int = 500
-
-    more_upgrades_per_bit_upgrade_add: int = 1
-    more_upgrades_per_bit_upgrade_add_price: int = 1000
-
-    more_upgrades_per_bit_upgrade_multi: int = 1
-    more_upgrades_per_bit_upgrade_multi_price: int = 1000
-
-    def increase_price(self, price: int, multiplier) -> int:
-        price_increase = max(1, int(log10(price) // 2)) * 2 * multiplier
-        return price * price_increase
-    
-    def upgrade_quantum_formula(self):
-        self.quantum_formula = ((2 * self.quantum_formula) ** 0.5) ** 0.5
-        self.improve_quantum_formula_price = self.increase_price(self.improve_quantum_formula_price, 20)
-
-    def upgrade_base_bit_click_add(self):
-        self.base_bit_click_add += 20
-        self.base_bit_click_add_price = self.increase_price(self.base_bit_click_add_price, 2)
-    
-    def upgrade_base_bit_click_multi(self):
-        self.base_bit_click_multi *= 20
-        self.base_bit_click_multi_price = self.increase_price(self.base_bit_click_multi_price, 10)
-    
-    def upgrade_base_bit_second_add(self):
-        self.base_bit_second_add += 20
-        self.base_bit_second_add_price = self.increase_price(self.base_bit_second_add_price, 2)
-    
-    def upgrade_base_bit_second_multi(self):
-        self.base_bit_second_multi *= 20
-        self.base_bit_second_multi_price = self.increase_price(self.base_bit_second_multi_price, 10)
-    
-    def upgrade_qbit_per_qubit_add(self):
-        self.qbit_per_qbit_earned_add += 1
-        self.qbit_per_qbit_earned_add_price = self.increase_price(self.qbit_per_qbit_earned_add_price, 10)
-    
-    def upgrade_qbit_per_qubit_multi(self):
-        self.qbit_per_qbit_earned_multi *= 2
-        self.qbit_per_qbit_earned_multi_price = self.increase_price(self.qbit_per_qbit_earned_multi_price, 200)
-    
-    def upgrade_upgrade_per_upgrade_add(self):
-        self.more_upgrades_per_bit_upgrade_add += 1
-        self.more_upgrades_per_bit_upgrade_add_price = self.increase_price(self.more_upgrades_per_bit_upgrade_add_price, 10)
-    
-    def upgrade_upgrade_per_upgrade_multi(self):
-        self.more_upgrades_per_bit_upgrade_multi *= 2
-        self.more_upgrades_per_bit_upgrade_multi_price = self.increase_price(self.more_upgrades_per_bit_upgrade_multi_price, 200)
-
-@dataclass
-class entangled:
-    bits: int = 0
-    entangled: bool = False
-    entangled_formula: float = 200
-    improve_entangled_formula_price: int = 10
-
-    base_bit_click_add: int = 1
-    base_bit_click_add_price: int = 1
-
-    base_bit_click_multi: int = 1
-    base_bit_click_multi_price: int = 100
-
-    base_bit_second_add: int = 1
-    base_bit_second_add_price: int = 1
-
-    base_bit_second_multi: int = 1
-    base_bit_second_multi_price: int = 100
-
-    total_qbits_second: int = 0
-
-    base_quantum_second_add: int = 0
-    base_quantum_second_add_price: int = 100
-
-    base_quantum_second_multi: int = 1
-    base_quantum_second_multi_price: int = 100
-
-    ebit_per_ebit_earned_add: int = 0
-    ebit_per_ebit_earned_add_price: int = 20
-
-    ebit_per_ebit_earned_multi: int = 1
-    ebit_per_ebit_earned_multi_price: int = 500
-
-    def increase_price(self, price: int, multiplier) -> int:
-        price_increase = max(1, int(log10(price) // 1.5)) * 2 * multiplier
-        return price * price_increase
-    
-    def upgrade_entangled_formula(self):
-        self.entangled_formula = ((2 * self.entangled_formula) ** 0.5)
-        self.improve_entangled_formula_price = self.increase_price(self.improve_entangled_formula_price)
-    
-    def upgrade_base_bit_click_add(self):
-        self.base_bit_click_add += 10000
-        self.base_bit_click_add_price = self.increase_price(self.base_bit_click_add_price)
-    
-    def upgrade_base_bit_click_multi(self):
-        self.base_bit_click_multi *= 10000
-        self.base_bit_click_multi_price = self.increase_price(self.base_bit_click_multi_price)
-    
-    def upgrade_base_bit_second_add(self):
-        self.base_bit_second_add += 10000
-        self.base_bit_second_add_price = self.increase_price(self.base_bit_second_add_price)
-    
-    def upgrade_base_bit_second_multi(self):
-        self.base_bit_second_multi += 10000
-        self.base_bit_second_multi_price = self.increase_price(self.base_bit_second_multi_price)
-    
-    def upgrade_base_qbit_second_add(self):
-        self.base_quantum_second_add += 1
-        self.base_quantum_second_add_price = self.increase_price(self.base_quantum_second_add_price)
-    
-    def upgrade_base_qbit_second_multi(self):
-        self.base_quantum_second_multi *= 2
-        self.base_quantum_second_multi_price = self.increase_price(self.base_quantum_second_multi_price)
-    
-    def upgrade_ebit_per_ebit_add(self):
-        self.ebit_per_ebit_earned_add += 1
-        self.ebit_per_ebit_earned_add_price = self.increase_price(self.ebit_per_ebit_earned_add_price)
-    
-    def upgrade_ebit_per_ebit_multi(self):
-        self.ebit_per_ebit_earned_multi *= 2
-        self.ebit_per_ebit_earned_multi_price = self.increase_price(self.ebit_per_ebit_earned_multi_price)
-    
-
-@dataclass            # comming soon, just need to fix the whole rest of the game first
-class super_state:
-    bits: int = 0
-    super_state: bool = False
-    super_formula: int = 20000
-    improve_super_formla_price: int = 10
-    # upgrade 1
-    # upgrade 2
-    # upgrade 3
-    # upgrade 4
-    # upgrade 5
-    # upgrade 6
-    # upgrade 7
-    # upgrade 8
-
-    def increase_price(self, price: int) -> int:
-        price_increase = max(1, int(log10(price) // 2)) * 2
-        return price * price_increase
-    
-    def temp(self):
-        pass
 
 @dataclass
 class bits_available:
@@ -280,7 +55,7 @@ class bits_available:
 
     def commit_quantum(self):
         if self.quantum_bits_available >= 1:
-            quantum_.bits += self.quantum_bits_available *  max(1, quantum_.qbit_per_qbit_earned_add) * max(1, quantum_.qbit_per_qbit_earned_multi)
+            quantum_.bits += self.quantum_bits_available * quantum_.qbit_per_qbit_earned_add * quantum_.qbit_per_qbit_earned_multi
             for key, value in DEFULT_DATA["base"].items():
                 setattr(base_, key, value)
             calc_total_bits_click()
@@ -312,25 +87,10 @@ class bits_available:
             calc_total_qbits_second()
             update_buttons()
 
-@dataclass
-class not_reseting:
-    og_save_made: float = time()
-    total_clicks: int = 0
-    afk_time: int = 0
-    afk_time_price: int = 10
-
-    def increase_price(self, price: int) -> int:
-        price_increase = max(1, int(log10(price) // 2)) * 2
-        return price * price_increase
-    
-    def upgrade_afk_time(self):
-        self.afk_time += 600
-        self.afk_time_price = self.increase_price(self.afk_time_price)
-
-base_ = base()
-quantum_ = quantum()
-entangled_ = entangled()
-super_state_ = super_state()
+base_ = Bits()
+quantum_ = Quantum()
+entangled_ = Entangled()
+super_state_ = SuperState()
 not_reseting_ = not_reseting()
 bits_available_ = bits_available()
 
@@ -428,10 +188,10 @@ bits_menu = tk.Frame(bg="white")
 if __name__ == "__main__":
     save_file_data = load(DEFULT_DATA)
     if save_file_data != DEFULT_DATA:
-        base_ = base(**save_file_data["base"])
-        quantum_ = quantum(**save_file_data["quantum"])
-        entangled_ = entangled(**save_file_data["entangled"])
-        super_state_ = super_state(**save_file_data["super_state"])
+        base_ = Bits(**save_file_data["base"])
+        quantum_ = Quantum(**save_file_data["quantum"])
+        entangled_ = Entangled(**save_file_data["entangled"])
+        super_state_ = SuperState(**save_file_data["super_state"])
         not_reseting_ = not_reseting(**save_file_data["not_reseting"])
 
         calc_afk_gains(save_file_data["save_time"])
@@ -646,7 +406,7 @@ show_quantum_button.grid_remove()
 show_entangled_menu = tk.Button(display_menues, text="entangled", command=lambda: show_the_entangled_menue())
 show_entangled_menu.grid(row=1, column=0, sticky="nsew")
 show_entangled_menu.grid_remove()
-show_entangelment_button = tk.Button(text=f"entangle for: {bits_available_.quantum_bits_available} ebits", command=lambda: bits_available_.commit_entangelment())
+show_entangelment_button = tk.Button(text=f"entangle for: {bits_available_.entangled_bits_available} ebits", command=lambda: bits_available_.commit_entangelment())
 show_entangelment_button.grid(row=1, column=0, columnspan=2, sticky="sw")
 show_entangelment_button.grid_remove()
 
