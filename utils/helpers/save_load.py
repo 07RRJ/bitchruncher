@@ -1,14 +1,24 @@
 import os, sys, json, hashlib
 from tkinter import messagebox
+import platformdirs
 from time import time
 
-def get_game_folder():
-    if getattr(sys, 'frozen', False):
-        return os.path.dirname(sys.executable)
-    else:
-        return os.path.dirname(os.path.abspath(__file__))
+from utils.constants.file import GAME_NAME, ME
 
-SAVE_FILE = os.path.join(get_game_folder(), 'virus_aka_dont_tuch.json')
+def GetSaveFolder() -> str:
+    # print("making sure save dir exists")
+    save_base = platformdirs.user_data_dir(GAME_NAME, ME)
+    save_dir = os.path.join(save_base, "save_data")
+    os.makedirs(save_dir, exist_ok=True)
+    return save_dir
+
+# def get_game_folder():
+#     if getattr(sys, 'frozen', False):
+#         return os.path.dirname(sys.executable)
+#     else:
+#         return os.path.dirname(os.path.abspath(__file__))
+
+SAVE_FILE = os.path.join(GetSaveFolder(), 'virus_aka_dont_tuch.json')
 
 def generate_hash(data):
     raw_json = json.dumps(data, sort_keys=True)
@@ -39,7 +49,7 @@ def load(DEFULT_DATA):
 # TODO: add so it works if i update variable names so save files are safer between versions
 
         if generate_hash(data) != saved_hash:
-            messagebox.showwarning("=_=", "th   e save file \nhas been tamperd with\njust gonna reset your data real quick.....")
+            messagebox.showwarning("=_=", "the save file \nhas been tamperd with\njust gonna reset your data real quick.....")
             return DEFULT_DATA
         return data
 

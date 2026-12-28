@@ -58,11 +58,26 @@ def number_converter(number):
 #         print("total:", int(total_upgrade_price_increese / upgrade))
 #         break
 
-upgrade = 0
-price = 10
-while True:
-    formula = int(2 * max(1, int(log10(price) // 10)))
-    print("no:", upgrade, price)
-    price *= formula
-    upgrade += 1
+# upgrade = 0
+# price = 10
+# while True:
+#     formula = int(2 * max(1, int(log10(price) // 10)))
+#     print("no:", upgrade, price)
+#     price *= formula
+#     upgrade += 1
     # sleep(0.1)
+
+bits = 1
+formula = 200
+
+# formula_upgrades = 1
+# for i in range(formula_upgrades):
+#     formula = ((2 * formula) ** 0.5) ** 0.5
+
+for i in range(1000):
+    if 1000 > log10(bits):
+        print("no qbits gained yet but ", end="")
+
+    print(f"from {number_converter(bits)} you would get {int(int(log10(bits))/formula)}")
+
+    bits *= 100

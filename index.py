@@ -3,9 +3,9 @@
 import tkinter as tk
 from desktop_shortcut import create_desktop_shortcut
 import sys, os
-from raw_to_human import number_converter
+from utils.helpers.raw_to_human import number_converter
 from dataclasses import dataclass, asdict
-from save_load import save, load
+from utils.helpers.save_load import save, load
 from threading import Thread
 from tkinter import messagebox
 from math import log10
@@ -100,10 +100,10 @@ class quantum:
     base_bit_second_multi: int = 1
     base_bit_second_multi_price: int = 100
 
-    qbit_per_qbit_earned_add: int = 0
+    qbit_per_qbit_earned_add: int = 1
     qbit_per_qbit_earned_add_price: int = 20
 
-    qbit_per_qbit_earned_multi: int = 0
+    qbit_per_qbit_earned_multi: int = 1
     qbit_per_qbit_earned_multi_price: int = 500
 
     more_upgrades_per_bit_upgrade_add: int = 1
@@ -245,7 +245,7 @@ class super_state:
         price_increase = max(1, int(log10(price) // 2)) * 2
         return price * price_increase
     
-    def temp():
+    def temp(self):
         pass
 
 @dataclass
@@ -376,7 +376,7 @@ def autoclick_detect():
     if run_threads:
         click_combo += 1
         sleep(1)
-        if click_combo > 12:
+        if click_combo > 15:
             messagebox.showwarning("=_=", "smth sus is going on\nare you using a autoclicker?")
         click_combo -= 1
     else:
@@ -477,6 +477,7 @@ display_ssbits.grid(row=3)
 display_ssbits.grid_remove()
 
 class update_bits_display:
+    @staticmethod
     def bits():
         global after_id
         if root.winfo_exists():
@@ -485,6 +486,7 @@ class update_bits_display:
                 display_bits.config(text=new_bits_text)
             after_id = root.after(100, update_bits_display.bits)
 
+    @staticmethod
     def reached_quantum():
         global after_id1
         if root.winfo_exists():
@@ -498,6 +500,7 @@ class update_bits_display:
             else:
                 after_id1 = root.after(1000, update_bits_display.reached_quantum)
 
+    @staticmethod
     def reached_entangelment():
         global after_id2
         if root.winfo_exists():
@@ -512,6 +515,7 @@ class update_bits_display:
             else:
                 after_id2 = root.after(1000, update_bits_display.reached_entangelment)
 
+    @staticmethod
     def reached_super_state():
         global after_id3
         if root.winfo_exists():
@@ -525,6 +529,7 @@ class update_bits_display:
             else:
                 after_id3 = root.after(1000, update_bits_display.reached_super_state)
 
+    @staticmethod
     def qbits():
         global after_id1
         if root.winfo_exists():
@@ -536,6 +541,7 @@ class update_bits_display:
                 show_quantum_button.config(text=new_qbits_avaiable)
             after_id1 = root.after(1000, update_bits_display.qbits)
 
+    @staticmethod
     def ebits():
         global after_id2
         if root.winfo_exists():
@@ -547,6 +553,7 @@ class update_bits_display:
                 show_entangelment_button.config(text=new_ebits_available)
             after_id2 = root.after(1000, update_bits_display.ebits)
 
+    @staticmethod
     def ssbits():
         global after_id3
         if root.winfo_exists():
@@ -696,7 +703,7 @@ button_info = {
         [2, 2, super_state_.temp, "temp", "super_formula", super_state_],
     ],
 }
-buttons = []
+buttons: list = []
 
 # for menu, upgrades in button_info.items():
 #     for row, col, upgrade_func, desc, price_attr, obj in upgrades:
@@ -707,15 +714,16 @@ buttons = []
 #         button.config(command=lambda b=button, uf=upgrade_func, pa=price_attr, o=obj, d=desc: upgrade_button_clicked(b, uf, pa, o, d))
 #         buttons.append(button)
 
-buttons_per_menu = {menu: [] for menu in button_info.keys()}
+buttons_per_menu: dict = {menu: [] for menu in button_info.keys()}
 
 for menu, upgrades in button_info.items():
     for row, col, upgrade_func, desc, price_attr, obj in upgrades:
-        price = getattr(obj, price_attr)
+        price_attr_name = str(price_attr)
+        price = getattr(obj, price_attr_name)
         text = f"{desc}\nPrice: {number_converter(price)}"
         button = tk.Button(menu, text=text)
         button.grid(row=row, column=col, sticky="nsew")
-        button.config(command=lambda b=button, uf=upgrade_func, pa=price_attr, o=obj, d=desc: upgrade_button_clicked(b, uf, pa, o, d))
+        button.config(command=lambda b=button, uf=upgrade_func, pa=price_attr_name, o=obj, d=desc: upgrade_button_clicked(b, uf, pa, o, d))
         buttons_per_menu[menu].append(button)
 
 def upgrade_button_clicked(button, upgrade_func, price_attr_name, obj, description):
